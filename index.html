@@ -23,6 +23,9 @@
     };
   </script>
   <style>
+    button, [role="button"], select, input {
+      touch-action: manipulation;
+    }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
@@ -205,7 +208,7 @@
           <p class="text-white/85 text-xs mt-1 leading-relaxed">
             Start your rear camera to scan EAN, UPC, Code 128, or QR barcodes. Use your Volume button to trigger instant capture.
           </p>
-          <button id="btn-start-camera" type="button" class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#16162A] hover:bg-white/90 font-bold text-xs font-semibold shadow-sm transition">
+          <button id="btn-start-camera" type="button" class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#CEF17B] text-[#07070B] hover:brightness-95 font-bold text-xs font-semibold shadow-sm transition">
             <i data-lucide="video" class="w-4 h-4"></i>
             <span>Start Camera</span>
           </button>
@@ -452,22 +455,28 @@
   </main>
 
   <!-- Mobile Bottom Navigation -->
-  <nav class="sm:hidden fixed bottom-3 inset-x-4 z-30 flex items-center justify-center pointer-events-none" aria-label="Mobile navigation">
-    <div class="pointer-events-auto bg-[#121218]/90 backdrop-blur-xl border border-white/15 rounded-full px-3 py-1.5 shadow-2xl flex items-center gap-1.5">
-      <button data-tab="scan" class="mobile-nav-tab flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-full transition">
+  <nav class="sm:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100vw-1.5rem)] max-w-md" aria-label="Mobile navigation">
+    <div class="bg-[#121218]/95 backdrop-blur-xl border border-white/15 rounded-full px-2 py-1.5 shadow-2xl grid grid-cols-5 items-center">
+      <button data-tab="scan" class="mobile-nav-tab flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold py-1.5 rounded-full transition">
         <i data-lucide="camera" class="w-4 h-4"></i>
         <span>Scan</span>
       </button>
-      <button id="mobile-fab-add" type="button" title="Add product" class="w-11 h-11 -my-2 rounded-full jrs-hero-gradient text-white flex items-center justify-center shadow-lg active:scale-95 transition">
-        <i data-lucide="plus" class="w-5 h-5"></i>
-      </button>
-      <button data-tab="counter" class="mobile-nav-tab flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-full transition">
+      <button data-tab="counter" class="mobile-nav-tab flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold py-1.5 rounded-full transition">
         <i data-lucide="diff" class="w-4 h-4"></i>
         <span>Counter</span>
       </button>
-      <button data-tab="inventory" class="mobile-nav-tab flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-full transition">
+      <div class="flex justify-center">
+        <button id="mobile-fab-add" type="button" title="Add product" class="w-12 h-12 -my-3 rounded-full jrs-hero-gradient text-white flex items-center justify-center shadow-lg active:scale-95 transition">
+          <i data-lucide="plus" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <button data-tab="inventory" class="mobile-nav-tab flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold py-1.5 rounded-full transition">
         <i data-lucide="boxes" class="w-4 h-4"></i>
         <span>Stock</span>
+      </button>
+      <button id="mobile-btn-sync" type="button" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold py-1.5 rounded-full text-white/60 hover:text-white transition">
+        <i data-lucide="cloud" class="w-4 h-4"></i>
+        <span>Sync</span>
       </button>
     </div>
   </nav>
@@ -1344,7 +1353,7 @@
         });
         document.querySelectorAll('.mobile-nav-tab').forEach(btn => {
           const active = btn.dataset.tab === state.activeTab;
-          btn.className = `mobile-nav-tab flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-full transition ${
+          btn.className = `mobile-nav-tab flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold py-1.5 rounded-full transition ${
             active ? 'jrs-pill-active' : 'text-white/60'
           }`;
         });
@@ -1571,7 +1580,7 @@
         renderScanControls();
         renderCounterView();
         renderInventoryView();
-        if (window.lucide) window.lucide.createIcons();
+        try { if (window.lucide) window.lucide.createIcons(); } catch (_) {}
       }
 
       function escapeHtml(str) {
@@ -1684,7 +1693,7 @@
       function openPhotoFindModal() {
         renderPhotoFindResults();
         document.getElementById('modal-photo-find').classList.remove('hidden');
-        if (window.lucide) window.lucide.createIcons();
+        try { if (window.lucide) window.lucide.createIcons(); } catch (_) {}
       }
       function closePhotoFindModal() {
         document.getElementById('modal-photo-find').classList.add('hidden');
@@ -1727,7 +1736,7 @@
         const catSel = document.getElementById('edit-item-cat');
         catSel.innerHTML = state.categories.map(c => `<option value="${c.id}" ${item && item.categoryId === c.id ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
         document.getElementById('modal-item').classList.remove('hidden');
-        if (window.lucide) window.lucide.createIcons();
+        try { if (window.lucide) window.lucide.createIcons(); } catch (_) {}
       }
 
       function closeItemModal() {
@@ -1770,17 +1779,25 @@
           state.soundEnabled = !state.soundEnabled;
           saveState();
           renderNav();
-          if (window.lucide) window.lucide.createIcons();
+          try { if (window.lucide) window.lucide.createIcons(); } catch (_) {}
           showToast(state.soundEnabled ? 'Sound feedback on' : 'Sound feedback muted', 'info');
         });
 
         document.getElementById('btn-export-csv').addEventListener('click', exportCsv);
+        const openSyncModal = () => {
+          document.getElementById('sync-firebase-url').value = syncConfig.url;
+          document.getElementById('sync-room-id').value = syncConfig.room;
+          updateSyncIndicator();
+          document.getElementById('modal-cloud-sync').classList.remove('hidden');
+          try { if (window.lucide) window.lucide.createIcons(); } catch (_) {}
+        };
+        document.getElementById('mobile-btn-sync').addEventListener('click', openSyncModal);
         document.getElementById('btn-cloud-sync').addEventListener('click', () => {
           document.getElementById('sync-firebase-url').value = syncConfig.url;
           document.getElementById('sync-room-id').value = syncConfig.room;
           updateSyncIndicator();
           document.getElementById('modal-cloud-sync').classList.remove('hidden');
-          if (window.lucide) window.lucide.createIcons();
+          try { if (window.lucide) window.lucide.createIcons(); } catch (_) {}
         });
         document.getElementById('close-sync-modal').addEventListener('click', () => {
           document.getElementById('modal-cloud-sync').classList.add('hidden');
@@ -1889,29 +1906,4 @@
           renderAll();
         });
         document.getElementById('result-dec').addEventListener('click', () => {
-          const item = state.items.find(i => i.id === state.lastScannedId);
-          if (!item) return;
-          item.qty = Math.max(0, item.qty - 1);
-          saveState();
-          playTone(420, 0.07);
-          renderAll();
-        });
-        document.getElementById('result-category-select').addEventListener('change', e => {
-          const item = state.items.find(i => i.id === state.lastScannedId);
-          if (!item) return;
-          item.categoryId = e.target.value;
-          saveState();
-          renderInventoryView();
-          showToast('Updated category', 'success');
-        });
-        document.getElementById('btn-edit-scanned').addEventListener('click', () => {
-          const item = state.items.find(i => i.id === state.lastScannedId);
-          if (item) openItemModal(item);
-        });
-        document.getElementById('btn-quick-new-cat').addEventListener('click', openCategoryModal);
-
-        // Counter Tab Controls
-        document.getElementById('counter-item-select').addEventListener('change', e => {
-          state.counterItemId = e.target.value;
-          state.sessionDelta = 0;
-          e.ta
+          const item = state.it
