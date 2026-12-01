@@ -1363,7 +1363,7 @@
         document.getElementById('nav-inv-badge').textContent = state.items.length;
 
         const iconSound = document.getElementById('icon-sound');
-        iconSound.setAttribute('data-lucide', state.soundEnabled ? 'volume-2' : 'volume-x');
+        if (iconSound) iconSound.setAttribute('data-lucide', state.soundEnabled ? 'volume-2' : 'volume-x');
       }
 
       function renderScanControls() {
@@ -1906,4 +1906,4 @@
           renderAll();
         });
         document.getElementById('result-dec').addEventListener('click', () => {
-          const item = state.it
+          const 
