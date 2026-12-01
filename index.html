@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -109,7 +110,7 @@
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <span class="w-2.5 h-2.5 rounded-full bg-[#CEF17B] shadow-[0_0_10px_#CEF17B] shrink-0"></span>
-          <h1 class="font-display text-xl sm:text-2xl font-bold tracking-tight text-white leading-none truncate">JRS INVENTORY</h1>
+          <h1 class="font-display text-base sm:text-2xl font-bold tracking-tight text-white leading-none whitespace-nowrap">JRS INVENTORY</h1>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button id="btn-sound-toggle" type="button" title="Toggle audio feedback" class="w-9 h-9 rounded-full bg-white/10 text-white border border-white/15 flex items-center justify-center hover:bg-white/20 transition">
@@ -275,8 +276,8 @@
           <p class="text-[11px] text-white/60">Identify an existing product or create a new one using a photo.</p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button id="btn-scan-find-photo" type="button" class="px-3 py-2 rounded-xl border border-white/15 bg-white hover:bg-white/5 text-xs font-semibold text-white/80 flex items-center gap-1.5 transition">
-            <i data-lucide="image" class="w-3.5 h-3.5 text-indigo-600"></i>
+          <button id="btn-scan-find-photo" type="button" class="px-3 py-2 rounded-xl border border-white/15 bg-white/10 hover:bg-white/20 text-xs font-semibold text-white flex items-center gap-1.5 transition">
+            <i data-lucide="image" class="w-3.5 h-3.5 text-[#9D99FF]"></i>
             <span>Find by Photo</span>
           </button>
           <button id="btn-scan-add-photo" type="button" class="px-3 py-2 rounded-xl jrs-hero-gradient text-white hover:opacity-95 text-xs font-semibold flex items-center gap-1.5 transition">
@@ -287,7 +288,7 @@
       </div>
 
       <!-- Last Scanned Product Card -->
-      <div id="scan-result-card" class="hidden bg-white rounded-2xl border border-indigo-200 p-4 shadow-sm space-y-3">
+      <div id="scan-result-card" class="hidden jrs-glass rounded-[24px] p-4 space-y-3">
         <div class="flex items-start justify-between gap-3">
           <img id="result-photo" src="" alt="" class="hidden w-14 h-14 rounded-xl object-cover border border-white/15 shrink-0 bg-white/10" />
           <div class="min-w-0 flex-1">
@@ -308,10 +309,10 @@
         <!-- Automated Description -->
         <div class="bg-white/5 rounded-xl p-3 border border-white/15/70">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600 flex items-center gap-1">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#9D99FF] flex items-center gap-1">
               <i data-lucide="sparkles" class="w-3 h-3"></i> Automated Description
             </span>
-            <button id="btn-edit-scanned" type="button" class="text-[11px] font-semibold text-white/60 hover:text-indigo-600">Edit details</button>
+            <button id="btn-edit-scanned" type="button" class="text-[11px] font-semibold text-white/60 hover:text-[#9D99FF]">Edit details</button>
           </div>
           <p id="result-description" class="text-xs text-white/80 leading-relaxed"></p>
         </div>
@@ -320,9 +321,9 @@
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div class="flex items-center gap-2">
             <label for="result-category-select" class="text-xs font-medium text-white/70">Category:</label>
-            <select id="result-category-select" class="text-xs font-medium rounded-lg border border-white/15 bg-white px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+            <select id="result-category-select" class="text-xs font-medium rounded-lg border border-white/15 bg-[#1a1a24] text-white px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#7C78F9]"></select>
           </div>
-          <button id="btn-quick-new-cat" type="button" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
+          <button id="btn-quick-new-cat" type="button" class="text-xs font-semibold text-[#9D99FF] hover:text-indigo-700 flex items-center gap-1">
             <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i> New Category
           </button>
         </div>
@@ -384,7 +385,7 @@
 
         <div class="flex items-center justify-between pt-2 border-t border-white/15/70 text-xs text-white/60">
           <span>Tip: On some phones, browser security blocks OS volume keys unless media focus is active. On-screen buttons always work.</span>
-          <button id="btn-reset-session-delta" type="button" class="shrink-0 ml-2 font-semibold text-indigo-600 hover:text-indigo-700">Reset delta</button>
+          <button id="btn-reset-session-delta" type="button" class="shrink-0 ml-2 font-semibold text-[#9D99FF] hover:text-indigo-700">Reset delta</button>
         </div>
       </div>
 
@@ -410,7 +411,7 @@
         </div>
         <div class="jrs-aura-rose rounded-2xl p-3.5">
           <p class="text-[11px] font-medium text-white/60">Total Units</p>
-          <p id="kpi-units" class="text-xl font-bold text-indigo-600 mt-0.5 tabular-nums">0</p>
+          <p id="kpi-units" class="text-xl font-bold text-[#9D99FF] mt-0.5 tabular-nums">0</p>
         </div>
         <div class="jrs-aura-blue rounded-2xl p-3.5">
           <p class="text-[11px] font-medium text-white/60">Categories</p>
@@ -429,11 +430,11 @@
           <input id="inv-search" type="text" placeholder="Search name, SKU, or barcode..." class="w-full pl-9 pr-3 py-2 text-sm bg-white/10 text-white placeholder-white/45 rounded-xl border border-white/15 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
         <button id="btn-inv-find-photo" type="button" class="px-3 py-2 rounded-xl bg-white/10 border border-white/15 hover:bg-white/5 text-xs font-semibold text-white/80 flex items-center gap-1.5 transition">
-          <i data-lucide="image" class="w-4 h-4 text-indigo-600"></i>
+          <i data-lucide="image" class="w-4 h-4 text-[#9D99FF]"></i>
           <span>Find by Photo</span>
         </button>
         <button id="btn-open-new-cat" type="button" class="px-3 py-2 rounded-xl bg-white/10 border border-white/15 hover:bg-white/5 text-xs font-semibold text-white/80 flex items-center gap-1.5 transition">
-          <i data-lucide="folder-plus" class="w-4 h-4 text-indigo-600"></i>
+          <i data-lucide="folder-plus" class="w-4 h-4 text-[#9D99FF]"></i>
           <span>Category</span>
         </button>
         <button id="btn-open-add-item" type="button" class="px-3.5 py-2 rounded-xl jrs-hero-gradient text-white hover:opacity-95 text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
@@ -525,8 +526,8 @@
                 <i data-lucide="camera" class="w-3.5 h-3.5"></i>
                 <span>Take / Upload</span>
               </button>
-              <button id="btn-fetch-web-image" type="button" class="px-2.5 py-1.5 rounded-lg border border-white/15 bg-white hover:bg-white/10 text-white/80 text-[11px] font-semibold flex items-center gap-1 transition">
-                <i data-lucide="globe" class="w-3.5 h-3.5 text-indigo-600"></i>
+              <button id="btn-fetch-web-image" type="button" class="px-2.5 py-1.5 rounded-lg border border-white/15 bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold flex items-center gap-1 transition">
+                <i data-lucide="globe" class="w-3.5 h-3.5 text-[#9D99FF]"></i>
                 <span>Web Image</span>
               </button>
             </div>
@@ -1491,7 +1492,7 @@
         const listEl = document.getElementById('inventory-list');
         if (filtered.length === 0) {
           listEl.innerHTML = `
-            <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
+            <div class="jrs-glass rounded-[24px] border border-dashed border-white/20 p-8 text-center">
               <p class="text-sm font-semibold text-white/80">No matching products</p>
               <p class="text-xs text-white/60 mt-1">Scan a barcode or add an item to build your inventory.</p>
             </div>`;
@@ -1532,7 +1533,7 @@
               ${item.description ? `<p class="text-xs text-white/70 leading-relaxed">${escapeHtml(item.description)}</p>` : ''}
 
               <div class="flex items-center justify-between pt-1 border-t border-white/15/70 text-[11px]">
-                <button type="button" data-action="count" data-id="${item.id}" class="inv-action-btn font-semibold text-indigo-600 hover:text-indigo-700">Open in Counter &rarr;</button>
+                <button type="button" data-action="count" data-id="${item.id}" class="inv-action-btn font-semibold text-[#9D99FF] hover:text-indigo-700">Open in Counter &rarr;</button>
                 <div class="flex items-center gap-3">
                   <button type="button" data-action="edit" data-id="${item.id}" class="inv-action-btn font-medium text-white/60 hover:text-white/90">Edit</button>
                   <button type="button" data-action="delete" data-id="${item.id}" class="inv-action-btn font-medium text-rose-500 hover:text-rose-700">Delete</button>
@@ -1700,7 +1701,7 @@
             ? `<img src="${escapeHtml(item.photo)}" alt="" class="w-12 h-12 rounded-lg object-cover border border-white/15 shrink-0" />`
             : `<div class="w-12 h-12 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-white/45 text-[10px] shrink-0">No photo</div>`;
           return `
-            <div class="flex items-center justify-between gap-2.5 p-2 rounded-xl border border-white/15 bg-white">
+            <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border border-white/15 bg-white/5">
               ${thumb}
               <div class="min-w-0 flex-1">
                 <p class="text-xs font-bold text-white truncate">${escapeHtml(item.name)}</p>
@@ -1913,223 +1914,4 @@
         document.getElementById('counter-item-select').addEventListener('change', e => {
           state.counterItemId = e.target.value;
           state.sessionDelta = 0;
-          e.target.blur();
-          renderCounterView();
-        });
-        document.querySelectorAll('.step-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.counterStep = parseInt(btn.dataset.step, 10);
-            renderCounterView();
-          });
-        });
-        document.getElementById('btn-counter-add').addEventListener('click', () => adjustCounter(1));
-        document.getElementById('btn-counter-sub').addEventListener('click', () => adjustCounter(-1));
-        document.getElementById('btn-reset-session-delta').addEventListener('click', () => {
-          state.sessionDelta = 0;
-          renderCounterView();
-        });
-        document.getElementById('btn-clear-log').addEventListener('click', () => {
-          state.activityLog = [];
-          renderCounterView();
-        });
-
-        // Inventory Tab Controls
-        document.getElementById('inv-search').addEventListener('input', e => {
-          state.searchQuery = e.target.value;
-          renderInventoryView();
-        });
-        document.getElementById('category-pills').addEventListener('click', e => {
-          const pill = e.target.closest('.cat-pill');
-          if (!pill) return;
-          state.selectedCategoryFilter = pill.dataset.catFilter;
-          renderInventoryView();
-        });
-        document.getElementById('inventory-list').addEventListener('click', e => {
-          const qtyBtn = e.target.closest('.inv-qty-btn');
-          if (qtyBtn) {
-            const item = state.items.find(i => i.id === qtyBtn.dataset.id);
-            if (!item) return;
-            const delta = qtyBtn.dataset.action === 'inc' ? 1 : -1;
-            item.qty = Math.max(0, item.qty + delta);
-            item.updatedAt = Date.now();
-            saveState();
-            playTone(delta > 0 ? 880 : 420, 0.06);
-            renderAll();
-            return;
-          }
-          const actBtn = e.target.closest('.inv-action-btn');
-          if (actBtn) {
-            const id = actBtn.dataset.id;
-            const action = actBtn.dataset.action;
-            const item = state.items.find(i => i.id === id);
-            if (!item) return;
-            if (action === 'count') {
-              state.counterItemId = id;
-              state.sessionDelta = 0;
-              state.activeTab = 'counter';
-              renderAll();
-            } else if (action === 'edit') {
-              openItemModal(item);
-            } else if (action === 'delete') {
-              state.items = state.items.filter(i => i.id !== id);
-              if (state.lastScannedId === id) state.lastScannedId = null;
-              saveState();
-              showToast(`Deleted ${item.name}`, 'info');
-              renderAll();
-            }
-          }
-        });
-
-        // Category Modal
-        document.getElementById('btn-open-new-cat').addEventListener('click', openCategoryModal);
-        document.getElementById('close-cat-modal').addEventListener('click', closeCategoryModal);
-        document.getElementById('cat-color-picker').addEventListener('click', e => {
-          const btn = e.target.closest('.color-choice');
-          if (!btn) return;
-          state.selectedNewCatColor = btn.dataset.color;
-          renderCategoryModal();
-        });
-        document.getElementById('form-new-category').addEventListener('submit', e => {
-          e.preventDefault();
-          const input = document.getElementById('new-cat-name');
-          const name = input.value.trim();
-          if (!name) return;
-          if (state.categories.some(c => c.name.toLowerCase() === name.toLowerCase())) {
-            showToast('Category already exists', 'warning');
-            return;
-          }
-          state.categories.push({
-            id: 'cat-' + Date.now(),
-            name,
-            color: state.selectedNewCatColor,
-          });
-          input.value = '';
-          saveState();
-          renderCategoryModal();
-          renderAll();
-          showToast(`Created category "${name}"`, 'success');
-        });
-        document.getElementById('modal-category-list').addEventListener('click', e => {
-          const del = e.target.closest('.del-cat-btn');
-          if (!del) return;
-          const catId = del.dataset.delCat;
-          state.items.forEach(i => {
-            if (i.categoryId === catId) i.categoryId = 'cat-uncategorized';
-          });
-          state.categories = state.categories.filter(c => c.id !== catId);
-          if (state.selectedCategoryFilter === catId) state.selectedCategoryFilter = 'all';
-          saveState();
-          renderCategoryModal();
-          renderAll();
-          showToast('Category removed', 'info');
-        });
-
-        // Photo & No-SKU Fallback Controls
-        document.getElementById('btn-scan-find-photo').addEventListener('click', openPhotoFindModal);
-        document.getElementById('btn-inv-find-photo').addEventListener('click', openPhotoFindModal);
-        document.getElementById('btn-scan-add-photo').addEventListener('click', () => {
-          openItemModal(null);
-          document.getElementById('edit-item-photo-file').click();
-        });
-        document.getElementById('close-photo-find-modal').addEventListener('click', closePhotoFindModal);
-        document.getElementById('btn-photo-find-upload').addEventListener('click', () => document.getElementById('photo-find-file').click());
-        document.getElementById('photo-find-file').addEventListener('change', async e => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          photoFindDataUrl = await resizeImageFileToDataUrl(file);
-          const prev = document.getElementById('photo-find-preview');
-          prev.src = photoFindDataUrl;
-          prev.classList.remove('hidden');
-          document.getElementById('photo-find-placeholder').classList.add('hidden');
-          renderPhotoFindResults();
-        });
-        document.getElementById('btn-photo-find-create').addEventListener('click', () => {
-          closePhotoFindModal();
-          openItemModal(null, photoFindDataUrl);
-        });
-        document.getElementById('photo-find-results').addEventListener('click', e => {
-          const btn = e.target.closest('.pf-btn');
-          if (!btn) return;
-          const item = state.items.find(i => i.id === btn.dataset.id);
-          if (!item) return;
-          const delta = btn.dataset.pfAction === 'inc' ? 1 : -1;
-          item.qty = Math.max(0, item.qty + delta);
-          item.updatedAt = Date.now();
-          saveState();
-          playTone(delta > 0 ? 880 : 420, 0.07);
-          renderPhotoFindResults();
-          renderAll();
-          showToast(`${delta > 0 ? '+1' : '-1'} ${item.name}`, delta > 0 ? 'success' : 'warning');
-        });
-
-        // Item Modal
-        document.getElementById('btn-open-add-item').addEventListener('click', () => openItemModal(null));
-        document.getElementById('mobile-fab-add').addEventListener('click', () => openItemModal(null));
-        document.getElementById('close-item-modal').addEventListener('click', closeItemModal);
-        document.getElementById('btn-cancel-item').addEventListener('click', closeItemModal);
-        document.getElementById('btn-upload-photo').addEventListener('click', () => document.getElementById('edit-item-photo-file').click());
-        document.getElementById('edit-item-photo-file').addEventListener('change', async e => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const dataUrl = await resizeImageFileToDataUrl(file);
-          setModalPhotoPreview(dataUrl);
-        });
-        document.getElementById('edit-item-image-url').addEventListener('input', e => {
-          const val = e.target.value.trim();
-          if (val) setModalPhotoPreview(val);
-        });
-        document.getElementById('btn-clear-photo').addEventListener('click', () => setModalPhotoPreview(''));
-        document.getElementById('btn-fetch-web-image').addEventListener('click', fetchWebProductImage);
-
-        document.getElementById('form-item').addEventListener('submit', e => {
-          e.preventDefault();
-          const id = document.getElementById('edit-item-id').value;
-          const sku = document.getElementById('edit-item-sku').value.trim();
-          const barcode = document.getElementById('edit-item-barcode').value.trim();
-          const qty = Math.max(0, parseInt(document.getElementById('edit-item-qty').value, 10) || 0);
-          const name = document.getElementById('edit-item-name').value.trim();
-          const brand = document.getElementById('edit-item-brand').value.trim();
-          const categoryId = document.getElementById('edit-item-cat').value;
-          const photo = document.getElementById('edit-item-photo-data').value.trim() || document.getElementById('edit-item-image-url').value.trim();
-
-          if (id) {
-            const item = state.items.find(i => i.id === id);
-            if (item) {
-              Object.assign(item, { sku, barcode, qty, name, brand, categoryId, photo, updatedAt: Date.now() });
-            }
-          } else {
-            const newItem = {
-              id: 'item-' + Date.now(),
-              sku,
-              barcode,
-              qty,
-              name,
-              brand,
-              categoryId,
-              photo,
-              description: '',
-              updatedAt: Date.now(),
-            };
-            state.items.unshift(newItem);
-            state.counterItemId = newItem.id;
-          }
-          saveState();
-          closeItemModal();
-          renderAll();
-          showToast('Product saved', 'success');
-        });
-      }
-
-      // Initialize
-      loadState();
-      loadSyncConfig();
-      bindEvents();
-      renderAll();
-      if (syncConfig.url) {
-        pullFromCloud(false);
-        startSyncPolling();
-      }
-    })();
-  </script>
-</body>
-</html>
+          e.ta
