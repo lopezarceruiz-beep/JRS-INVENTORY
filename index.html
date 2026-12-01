@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,6 +25,7 @@
   <style>
     button, [role="button"], select, input {
       touch-action: manipulation;
+      color-scheme: dark;
     }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -351,7 +353,7 @@
         <!-- Target Item Selector -->
         <div>
           <label for="counter-item-select" class="block text-xs font-semibold text-white/70 mb-1.5">Counting Item</label>
-          <select id="counter-item-select" class="w-full rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          <select id="counter-item-select" class="w-full rounded-xl border border-white/15 bg-[#1a1a24] px-3 py-2.5 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
         </div>
 
         <!-- Big Counter Display -->
@@ -492,7 +494,7 @@
       <form id="form-new-category" class="space-y-3">
         <div>
           <label for="new-cat-name" class="block text-xs font-semibold text-white/70 mb-1">Category Name</label>
-          <input id="new-cat-name" type="text" required placeholder="e.g., Office Supplies" class="w-full px-3 py-2 text-sm rounded-xl border border-white/15 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="new-cat-name" type="text" required placeholder="e.g., Office Supplies" class="w-full px-3 py-2 text-sm rounded-xl border border-white/15 bg-[#1a1a24] text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-[#7C78F9]" />
         </div>
         <div>
           <span class="block text-xs font-semibold text-white/70 mb-1.5">Color Tag</span>
@@ -521,7 +523,7 @@
         <!-- Product Name -->
         <div>
           <label for="edit-item-name" class="block text-xs font-semibold text-white/70 mb-1">Product Name</label>
-          <input id="edit-item-name" type="text" required placeholder="e.g., Wireless Mouse" class="w-full px-3 py-2 text-sm rounded-xl border border-white/15 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="edit-item-name" type="text" required placeholder="e.g., Wireless Mouse" class="w-full px-3 py-2 text-sm rounded-xl border border-white/15 bg-[#1a1a24] text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-[#7C78F9]" />
         </div>
 
         <!-- Photo or Image from Web -->
@@ -558,11 +560,11 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label for="edit-item-sku" class="block text-xs font-semibold text-white/70 mb-1">SKU</label>
-            <input id="edit-item-sku" type="text" placeholder="Optional SKU" class="w-full px-3 py-2 text-sm font-mono rounded-xl border border-white/15 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="edit-item-sku" type="text" placeholder="Optional SKU" class="w-full px-3 py-2 text-sm font-mono rounded-xl border border-white/15 bg-[#1a1a24] text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-[#7C78F9]" />
           </div>
           <div>
             <label for="edit-item-barcode" class="block text-xs font-semibold text-white/70 mb-1">Barcode</label>
-            <input id="edit-item-barcode" type="text" placeholder="Optional if photo" class="w-full px-3 py-2 text-sm font-mono rounded-xl border border-white/15 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="edit-item-barcode" type="text" placeholder="Optional if photo" class="w-full px-3 py-2 text-sm font-mono rounded-xl border border-white/15 bg-[#1a1a24] text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-[#7C78F9]" />
           </div>
         </div>
 
@@ -570,7 +572,7 @@
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label for="edit-item-qty" class="block text-xs font-semibold text-white/70 mb-1">Quantity</label>
-            <input id="edit-item-qty" type="number" min="0" required class="w-full px-3 py-2 text-sm rounded-xl border border-white/15 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="edit-item-qty" type="number" min="0" required class="w-full px-3 py-2 text-sm rounded-xl border border-white/15 bg-[#1a1a24] text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-[#7C78F9]" />
           </div>
           <div>
             <label for="edit-item-cat" class="block text-xs font-semibold text-white/70 mb-1">Category</label>
@@ -580,7 +582,7 @@
 
         <div>
           <label for="edit-item-brand" class="block text-xs font-semibold text-white/70 mb-1">Brand</label>
-          <input id="edit-item-brand" type="text" placeholder="Optional" class="w-full px-3 py-2 text-sm rounded-xl border border-white/15 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="edit-item-brand" type="text" placeholder="Optional" class="w-full px-3 py-2 text-sm rounded-xl border border-white/15 bg-[#1a1a24] text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-[#7C78F9]" />
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-1">
@@ -1897,263 +1899,4 @@
         });
 
         document.getElementById('result-inc').addEventListener('click', () => {
-          const item = state.items.find(i => i.id === state.lastScannedId);
-          if (!item) return;
-          item.qty += 1;
-          saveState();
-          playTone(880, 0.07);
-          renderAll();
-        });
-        document.getElementById('result-dec').addEventListener('click', () => {
-          const item = state.items.find(i => i.id === state.lastScannedId);
-          if (!item) return;
-          item.qty = Math.max(0, item.qty - 1);
-          saveState();
-          playTone(420, 0.07);
-          renderAll();
-        });
-        document.getElementById('result-category-select').addEventListener('change', e => {
-          const item = state.items.find(i => i.id === state.lastScannedId);
-          if (!item) return;
-          item.categoryId = e.target.value;
-          saveState();
-          renderInventoryView();
-          showToast('Updated category', 'success');
-        });
-        document.getElementById('btn-edit-scanned').addEventListener('click', () => {
-          const item = state.items.find(i => i.id === state.lastScannedId);
-          if (item) openItemModal(item);
-        });
-        document.getElementById('btn-quick-new-cat').addEventListener('click', openCategoryModal);
-
-        // Counter Tab Controls
-        document.getElementById('counter-item-select').addEventListener('change', e => {
-          state.counterItemId = e.target.value;
-          state.sessionDelta = 0;
-          e.target.blur();
-          renderCounterView();
-        });
-        document.querySelectorAll('.step-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.counterStep = parseInt(btn.dataset.step, 10);
-            renderCounterView();
-          });
-        });
-        document.getElementById('btn-counter-add').addEventListener('click', () => adjustCounter(1));
-        document.getElementById('btn-counter-sub').addEventListener('click', () => adjustCounter(-1));
-        document.getElementById('btn-reset-session-delta').addEventListener('click', () => {
-          state.sessionDelta = 0;
-          renderCounterView();
-        });
-        document.getElementById('btn-clear-log').addEventListener('click', () => {
-          state.activityLog = [];
-          renderCounterView();
-        });
-
-        // Inventory Tab Controls
-        document.getElementById('inv-search').addEventListener('input', e => {
-          state.searchQuery = e.target.value;
-          renderInventoryView();
-        });
-        document.getElementById('category-pills').addEventListener('click', e => {
-          const pill = e.target.closest('.cat-pill');
-          if (!pill) return;
-          state.selectedCategoryFilter = pill.dataset.catFilter;
-          renderInventoryView();
-        });
-        document.getElementById('inventory-list').addEventListener('click', e => {
-          const qtyBtn = e.target.closest('.inv-qty-btn');
-          if (qtyBtn) {
-            const item = state.items.find(i => i.id === qtyBtn.dataset.id);
-            if (!item) return;
-            const delta = qtyBtn.dataset.action === 'inc' ? 1 : -1;
-            item.qty = Math.max(0, item.qty + delta);
-            item.updatedAt = Date.now();
-            saveState();
-            playTone(delta > 0 ? 880 : 420, 0.06);
-            renderAll();
-            return;
-          }
-          const actBtn = e.target.closest('.inv-action-btn');
-          if (actBtn) {
-            const id = actBtn.dataset.id;
-            const action = actBtn.dataset.action;
-            const item = state.items.find(i => i.id === id);
-            if (!item) return;
-            if (action === 'count') {
-              state.counterItemId = id;
-              state.sessionDelta = 0;
-              state.activeTab = 'counter';
-              renderAll();
-            } else if (action === 'edit') {
-              openItemModal(item);
-            } else if (action === 'delete') {
-              state.items = state.items.filter(i => i.id !== id);
-              if (state.lastScannedId === id) state.lastScannedId = null;
-              saveState();
-              showToast(`Deleted ${item.name}`, 'info');
-              renderAll();
-            }
-          }
-        });
-
-        // Category Modal
-        document.getElementById('btn-open-new-cat').addEventListener('click', openCategoryModal);
-        document.getElementById('close-cat-modal').addEventListener('click', closeCategoryModal);
-        document.getElementById('cat-color-picker').addEventListener('click', e => {
-          const btn = e.target.closest('.color-choice');
-          if (!btn) return;
-          state.selectedNewCatColor = btn.dataset.color;
-          renderCategoryModal();
-        });
-        document.getElementById('form-new-category').addEventListener('submit', e => {
-          e.preventDefault();
-          const input = document.getElementById('new-cat-name');
-          const name = input.value.trim();
-          if (!name) return;
-          if (state.categories.some(c => c.name.toLowerCase() === name.toLowerCase())) {
-            showToast('Category already exists', 'warning');
-            return;
-          }
-          state.categories.push({
-            id: 'cat-' + Date.now(),
-            name,
-            color: state.selectedNewCatColor,
-          });
-          input.value = '';
-          saveState();
-          renderCategoryModal();
-          renderAll();
-          showToast(`Created category "${name}"`, 'success');
-        });
-        document.getElementById('modal-category-list').addEventListener('click', e => {
-          const del = e.target.closest('.del-cat-btn');
-          if (!del) return;
-          const catId = del.dataset.delCat;
-          state.items.forEach(i => {
-            if (i.categoryId === catId) i.categoryId = 'cat-uncategorized';
-          });
-          state.categories = state.categories.filter(c => c.id !== catId);
-          if (state.selectedCategoryFilter === catId) state.selectedCategoryFilter = 'all';
-          saveState();
-          renderCategoryModal();
-          renderAll();
-          showToast('Category removed', 'info');
-        });
-
-        // Photo & No-SKU Fallback Controls
-        document.getElementById('btn-scan-find-photo').addEventListener('click', openPhotoFindModal);
-        document.getElementById('btn-inv-find-photo').addEventListener('click', openPhotoFindModal);
-        document.getElementById('btn-scan-add-photo').addEventListener('click', () => {
-          openItemModal(null);
-          document.getElementById('edit-item-photo-file').click();
-        });
-        document.getElementById('close-photo-find-modal').addEventListener('click', closePhotoFindModal);
-        document.getElementById('btn-photo-find-upload').addEventListener('click', () => document.getElementById('photo-find-file').click());
-        document.getElementById('photo-find-file').addEventListener('change', async e => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          photoFindDataUrl = await resizeImageFileToDataUrl(file);
-          const prev = document.getElementById('photo-find-preview');
-          prev.src = photoFindDataUrl;
-          prev.classList.remove('hidden');
-          document.getElementById('photo-find-placeholder').classList.add('hidden');
-          renderPhotoFindResults();
-        });
-        document.getElementById('btn-photo-find-create').addEventListener('click', () => {
-          closePhotoFindModal();
-          openItemModal(null, photoFindDataUrl);
-        });
-        document.getElementById('photo-find-results').addEventListener('click', e => {
-          const btn = e.target.closest('.pf-btn');
-          if (!btn) return;
-          const item = state.items.find(i => i.id === btn.dataset.id);
-          if (!item) return;
-          const delta = btn.dataset.pfAction === 'inc' ? 1 : -1;
-          item.qty = Math.max(0, item.qty + delta);
-          item.updatedAt = Date.now();
-          saveState();
-          playTone(delta > 0 ? 880 : 420, 0.07);
-          renderPhotoFindResults();
-          renderAll();
-          showToast(`${delta > 0 ? '+1' : '-1'} ${item.name}`, delta > 0 ? 'success' : 'warning');
-        });
-
-        // Item Modal
-        document.getElementById('btn-open-add-item').addEventListener('click', () => openItemModal(null));
-        document.getElementById('mobile-fab-add').addEventListener('click', () => openItemModal(null));
-        document.getElementById('close-item-modal').addEventListener('click', closeItemModal);
-        document.getElementById('btn-cancel-item').addEventListener('click', closeItemModal);
-        document.getElementById('btn-upload-photo').addEventListener('click', () => document.getElementById('edit-item-photo-file').click());
-        document.getElementById('edit-item-photo-file').addEventListener('change', async e => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const dataUrl = await resizeImageFileToDataUrl(file);
-          setModalPhotoPreview(dataUrl);
-        });
-        document.getElementById('edit-item-image-url').addEventListener('input', e => {
-          const val = e.target.value.trim();
-          if (val) setModalPhotoPreview(val);
-        });
-        document.getElementById('btn-clear-photo').addEventListener('click', () => setModalPhotoPreview(''));
-        document.getElementById('btn-fetch-web-image').addEventListener('click', fetchWebProductImage);
-
-        document.getElementById('form-item').addEventListener('submit', e => {
-          e.preventDefault();
-          const id = document.getElementById('edit-item-id').value;
-          const sku = document.getElementById('edit-item-sku').value.trim();
-          const barcode = document.getElementById('edit-item-barcode').value.trim();
-          const qty = Math.max(0, parseInt(document.getElementById('edit-item-qty').value, 10) || 0);
-          const name = document.getElementById('edit-item-name').value.trim();
-          const brand = document.getElementById('edit-item-brand').value.trim();
-          const categoryId = document.getElementById('edit-item-cat').value;
-          const photo = document.getElementById('edit-item-photo-data').value.trim() || document.getElementById('edit-item-image-url').value.trim();
-
-          if (id) {
-            const item = state.items.find(i => i.id === id);
-            if (item) {
-              Object.assign(item, { sku, barcode, qty, name, brand, categoryId, photo, updatedAt: Date.now() });
-            }
-          } else {
-            const newItem = {
-              id: 'item-' + Date.now(),
-              sku,
-              barcode,
-              qty,
-              name,
-              brand,
-              categoryId,
-              photo,
-              description: '',
-              updatedAt: Date.now(),
-            };
-            state.items.unshift(newItem);
-            state.counterItemId = newItem.id;
-          }
-          saveState();
-          closeItemModal();
-          renderAll();
-          showToast('Product saved', 'success');
-        });
-      }
-
-      // Initialize safely
-      function initApp() {
-        try { loadState(); } catch (_) {}
-        try { loadSyncConfig(); } catch (_) {}
-        bindEvents();
-        renderAll();
-        if (syncConfig.url) {
-          pullFromCloud(false);
-          startSyncPolling();
-        }
-      }
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initApp);
-      } else {
-        initApp();
-      }
-    })();
-  </script>
-</body>
-</html>
+          const item = 
